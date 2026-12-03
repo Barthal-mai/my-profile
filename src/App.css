@@ -210,6 +210,7 @@ h3 { line-height: 1.3; letter-spacing: -.025em; }
   border-radius: 18px;
   background: var(--surface);
   box-shadow: var(--shadow);
+  text-align: justify;
 }
 .about-content > p + p { margin-top: 13px; }
 .about-content > p:first-child {
