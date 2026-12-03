@@ -333,10 +333,20 @@ h3 { line-height: 1.3; letter-spacing: -.025em; }
 }
 .logo-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .logo-gallery figure { position: relative; display: flex; flex-direction: column; }
-.logo-preview { display: grid; height: clamp(104px, 12vw, 150px); place-items: center; padding: clamp(10px, 2vw, 22px); }
+.logo-preview { position: relative; display: grid; height: clamp(104px, 12vw, 150px); place-items: center; padding: clamp(10px, 2vw, 22px); }
 .logo-preview-light { background: #fff; }
 .logo-preview-dark { background: #0c3e4a; }
 .logo-preview img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.logo-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: rgb(173 179 187 / 43%);
+  font: 800 clamp(1.4rem, 2.8vw, 2.25rem)/1 Manrope, system-ui, sans-serif;
+  letter-spacing: .06em;
+  pointer-events: none;
+}
 .logo-gallery figcaption { flex: 1; padding: 8px 9px; border-top: 1px solid var(--line); color: var(--ink); font-size: .875rem; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
 .logo-app-link:hover, .logo-app-link:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: .18em; }
 .logo-app-link::after { position: absolute; inset: 0; content: ""; }

@@ -503,6 +503,7 @@ function WorkPage({ page }) {
               <figure key={file}>
                 <div className={`logo-preview logo-preview-${background ?? "light"}`}>
                   <img src={`${baseUrl}${background ? "" : "logos/"}${encodeURIComponent(file)}`} alt="" loading="lazy" />
+                  <span className="logo-watermark" aria-hidden="true">BM</span>
                 </div>
                 <figcaption>
                   {website || logoPlayStoreApps[file] ? (
