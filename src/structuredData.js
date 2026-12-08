@@ -30,11 +30,11 @@ const website = {
 };
 
 const collections = {
-  projects: projects.map(({ title, description, website, websiteLabel, technologies }) => ({
-    "@type": "SoftwareApplication",
+  projects: projects.map(({ title, description, website, technologies, schemaType = "SoftwareApplication" }) => ({
+    "@type": schemaType,
     name: title,
     description,
-    ...(websiteLabel && { url: website }),
+    ...(website && { url: website }),
     ...(technologies.length > 0 && { keywords: technologies }),
   })),
   "web-design": wordpressWork.map(([name, url, description]) => ({
@@ -43,10 +43,11 @@ const collections = {
     url,
     description,
   })),
-  "logo-design": logoDesigns.map(([file, name]) => ({
+  "logo-design": logoDesigns.map(([file, name, website]) => ({
     "@type": "ImageObject",
     name,
     contentUrl: new URL(`logos/${encodeURIComponent(file)}`, siteUrl).href,
+    ...(website && { url: website }),
   })),
 };
 

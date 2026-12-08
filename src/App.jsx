@@ -515,6 +515,15 @@ function WorkPage({ page }) {
                       {name}
                     </a>
                   ) : name}
+                  {website && logoPlayStoreApps[file] && (
+                    <a
+                      className="logo-store-link"
+                      href={`https://play.google.com/store/apps/details?id=${logoPlayStoreApps[file]}`}
+                      aria-label={`View ${name} on Google Play`}
+                    >
+                      Google Play
+                    </a>
+                  )}
                 </figcaption>
               </figure>
             ))}
@@ -526,7 +535,7 @@ function WorkPage({ page }) {
                     <li key={website}>
                       <a href={website}>
                         <h3>{name}</h3>
-                        <p>{description}</p>
+                        {description && <p>{description}</p>}
                         <span>{new URL(website).hostname}</span>
                       </a>
                     </li>
@@ -550,20 +559,12 @@ function ProjectGrid({ items }) {
             <div className="project-logo">{project.shortTitle}</div>
           </div>
           <div className="project-content">
-            <h3>{project.title}</h3>
-            <p>{project.description}</p>
-            {project.websiteLabel && (
-              <div className="project-web-links">
-                <a href={project.website}>{project.websiteLabel}</a>
-              </div>
-            )}
-            {project.technologies.length > 0 && (
-              <div className="project-technologies">
-                {project.technologies.map((technology) => (
-                  <span key={technology}>{technology}</span>
-                ))}
-              </div>
-            )}
+            <h3>
+              {project.website ? (
+                <a className="project-title-link" href={project.website}>{project.title}</a>
+              ) : project.title}
+            </h3>
+            {project.description && <p>{project.description}</p>}
           </div>
         </article>
       ))}
