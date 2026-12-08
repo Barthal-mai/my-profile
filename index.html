@@ -1,13 +1,24 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/png" sizes="64x64" href="%BASE_URL%favicon.png" />
     <!-- portfolio-metadata -->
+    <script>
+      let theme = "dark";
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") theme = savedTheme;
+      } catch {
+        // Keep the default when storage is unavailable.
+      }
+      document.documentElement.dataset.theme = theme;
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script src="https://cdn.userway.org/widget.js" data-account="R99Gxk1541"></script>
   </body>
 </html>

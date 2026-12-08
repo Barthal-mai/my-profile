@@ -15,8 +15,11 @@ import {
   Mail,
   MapPin,
   Menu,
+  MessageCircle,
+  Moon,
   Palette,
   Search,
+  Sun,
   X,
 } from "lucide-react";
 
@@ -121,25 +124,39 @@ const skills = [
 
 const experience = [
   {
-    role: "Senior Software Engineer – Frontend / UI-UX Engineer",
+    role: "Senior Software Engineer – Frontend / UI/UX",
     company: "PMIU-PESRP, School Education Department, Government of Punjab",
     duration: "November 2021 – Present",
-    description:
-      "Designing and developing responsive enterprise applications, management dashboards, reusable frontend components, interactive reports, accessible interfaces and API-integrated web modules.",
+    responsibilities: [
+      "Architect and deliver scalable, responsive enterprise web applications for government education initiatives using React.js, JavaScript (ES6+), TypeScript, HTML5, CSS3, Bootstrap, and RESTful APIs.",
+      "Design and implement analytics dashboards, monitoring systems, and reporting portals that serve thousands of schools across Punjab.",
+      "Build reusable component libraries, advanced filters, and interactive Highcharts visualizations for real-time reporting.",
+      "Integrate Google Maps APIs to map school locations, display pins, and support location analytics.",
+      "Lead Figma wireframing, prototyping, and UX improvements for web and mobile interfaces in collaboration with stakeholders.",
+      "Improve frontend performance, WCAG accessibility, responsiveness, and cross-browser compatibility across enterprise applications.",
+      "Collaborate with backend developers, QA engineers, and product owners in Agile/Scrum teams to deliver iterative releases.",
+    ],
   },
   {
-    role: "Web Developer & UI Designer",
+    role: "Web Developer & Designer",
     company: "Codlers Enterprise",
     duration: "April 2018 – November 2021",
-    description:
-      "Developed Laravel and WordPress websites, WooCommerce stores, responsive business applications and modern user interfaces.",
+    responsibilities: [
+      "Designed and developed responsive business websites, enterprise portals, and custom web applications using HTML5, CSS3, JavaScript, PHP, WordPress, and MySQL.",
+      "Customized WordPress themes and plugins and built reusable frontend components and interactive interfaces aligned with client branding.",
+      "Integrated REST APIs and backend systems into dynamic frontend modules.",
+      "Improved website performance, SEO structure, and usability across client projects.",
+    ],
   },
   {
     role: "Web Developer",
     company: "Code Enterprise",
     duration: "January 2015 – March 2018",
-    description:
-      "Developed websites and management systems using PHP, CodeIgniter, JavaScript, MySQL, HTML and CSS.",
+    responsibilities: [
+      "Developed dynamic, responsive web applications using PHP, HTML5, CSS3, JavaScript, AJAX, and jQuery.",
+      "Built dashboards, forms, and reporting systems with streamlined frontend workflows.",
+      "Debugged frontend issues, tested across browsers, and improved application performance.",
+    ],
   },
 ];
 
@@ -147,10 +164,21 @@ const baseUrl = import.meta.env.BASE_URL;
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? "dark");
   const [profileSource, setProfileSource] = useState(
     "https://barthalmaimasih.netlify.app/assets/profile_photo-B850r1Hp.jpg",
   );
   const closeMenu = () => setMenuOpen(false);
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = nextTheme;
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      // The theme still applies to the current page when storage is unavailable.
+    }
+  };
   const currentYear = new Date().getFullYear();
   const path = window.location.pathname
     .slice(baseUrl.length)
@@ -197,16 +225,28 @@ function App() {
             </div>
             <a href="#contact" className="nav-contact" onClick={closeMenu}>Contact</a>
           </nav>
-          <button
-            type="button"
-            className="menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={menuOpen}
-            aria-controls="portfolio-navigation"
-          >
-            {menuOpen ? <X size={23} /> : <Menu size={23} />}
-          </button>
+          <div className="navbar-controls">
+            <button
+              type="button"
+              className="theme-button"
+              onClick={toggleTheme}
+              aria-label="Dark mode"
+              aria-pressed={theme === "dark"}
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            >
+              {theme === "dark" ? <Sun size={20} aria-hidden="true" /> : <Moon size={20} aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className="menu-button"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={menuOpen}
+              aria-controls="portfolio-navigation"
+            >
+              {menuOpen ? <X size={23} /> : <Menu size={23} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -349,7 +389,11 @@ function App() {
                       <div className="timeline-card">
                         <h3>{item.role}</h3>
                         <h4>{item.company}</h4>
-                        <p>{item.description}</p>
+                        <ul className="timeline-responsibilities">
+                          {item.responsibilities.map((responsibility) => (
+                            <li key={responsibility}>{responsibility}</li>
+                          ))}
+                        </ul>
                       </div>
                     </article>
                   ))}
@@ -397,34 +441,7 @@ function App() {
                 UI/UX design and enterprise application opportunities.
               </p>
             </div>
-            <div className="contact-card">
-              <ContactItem icon={<Mail size={19} />} label="Email">
-                <a href="mailto:barthalmaimasih@gmail.com">
-                  barthalmaimasih@gmail.com
-                </a>
-              </ContactItem>
-              <ContactItem icon={<Linkedin size={19} />} label="LinkedIn">
-                <a
-                  href="https://www.linkedin.com/in/barthal-masih-1061961b4/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  linkedin.com/in/barthalmasih
-                </a>
-              </ContactItem>
-              <ContactItem icon={<Github size={19} />} label="GitHub">
-                <a
-                  href="https://github.com/barthalmasih"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  github.com/barthalmasih
-                </a>
-              </ContactItem>
-              <ContactItem icon={<MapPin size={19} />} label="Location">
-                <p>Punjab, Pakistan</p>
-              </ContactItem>
-            </div>
+            <div className="contact-card"><ContactDetails /></div>
           </div>
         </section>
       </main>
@@ -440,6 +457,24 @@ function App() {
           </a>
         </div>
       </footer>
+      <details
+        className="contact-dock"
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.currentTarget.open = false;
+            event.currentTarget.querySelector("summary").focus();
+          }
+        }}
+      >
+        <summary aria-label="Get in touch" title="Get in touch">
+          <MessageCircle className="contact-dock-open-icon" size={21} aria-hidden="true" />
+          <X className="contact-dock-close-icon" size={21} aria-hidden="true" />
+        </summary>
+        <aside className="contact-dock-panel" aria-label="Contact details">
+          <h2>Get in Touch</h2>
+          <ContactDetails />
+        </aside>
+      </details>
     </div>
   );
 }
@@ -572,10 +607,33 @@ function ProjectGrid({ items }) {
   );
 }
 
+function ContactDetails() {
+  return (
+    <>
+      <ContactItem icon={<Mail size={19} />} label="Email">
+        <a href="mailto:barthalmaimasih@gmail.com">barthalmaimasih@gmail.com</a>
+      </ContactItem>
+      <ContactItem icon={<Linkedin size={19} />} label="LinkedIn">
+        <a href="https://www.linkedin.com/in/barthal-masih-1061961b4/" target="_blank" rel="noreferrer">
+          linkedin.com/in/barthalmasih
+        </a>
+      </ContactItem>
+      <ContactItem icon={<Github size={19} />} label="GitHub">
+        <a href="https://github.com/barthalmasih" target="_blank" rel="noreferrer">
+          github.com/barthalmasih
+        </a>
+      </ContactItem>
+      <ContactItem icon={<MapPin size={19} />} label="Location">
+        <p>Punjab, Pakistan</p>
+      </ContactItem>
+    </>
+  );
+}
+
 function ContactItem({ icon, label, children }) {
   return (
     <div className="contact-item">
-      <span className="contact-icon">{icon}</span>
+      <span className="contact-icon" aria-hidden="true">{icon}</span>
       <div>
         <small>{label}</small>
         {children}
