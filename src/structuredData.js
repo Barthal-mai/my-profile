@@ -12,7 +12,7 @@ const person = {
   "@id": personId,
   name,
   url: siteUrl,
-  image: new URL("profile.png", siteUrl).href,
+  image: new URL("profile.jpg", siteUrl).href,
   jobTitle: "Senior Software Engineer",
   sameAs: [
     "https://www.linkedin.com/in/barthal-masih-1061961b4/",

@@ -166,7 +166,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme ?? "dark");
   const [profileSource, setProfileSource] = useState(
-    "https://barthalmaimasih.netlify.app/assets/profile_photo-B850r1Hp.jpg",
+    `${baseUrl}profile.jpg`,
   );
   const closeMenu = () => setMenuOpen(false);
   const toggleTheme = () => {
