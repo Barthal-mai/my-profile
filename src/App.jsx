@@ -279,7 +279,7 @@ function App() {
                       Contact Me
                     </a>
                     <a
-                      href={`${import.meta.env.BASE_URL}barthal-mai-masih-resume.html`}
+                      href={`${import.meta.env.BASE_URL}logos/resume/resume-UX-UI-30-Dec-2026.pdf`}
                       className="button button-primary"
                       download
                     >
